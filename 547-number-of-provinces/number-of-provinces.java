@@ -14,16 +14,10 @@ class Solution {
     public static void bfs(int i,boolean[] vis,int[][] adj){
         int n=adj.length;
         vis[i]=true;
-        Queue<Integer> q=new LinkedList<>();
-        q.add(i);
-        while(q.size()>0){
-            int front=q.remove();
             for(int j=0;j<n;j++){
-                if(adj[front][j]==1 && vis[j]==false){
-                    q.add(j);
-                    vis[j]=true;
+                if(adj[i][j]==1 && vis[j]==false){
+                    bfs(j,vis,adj);
                 }
             }
         }
     }
-}
